@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Plaka Savaşı · Memleket Kulesi</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: renkli, oyuncaklı, yüksek sesli bir canlı yayın şovu
+   IDEA: memleket meydanında kat kat yükselen oyuncak binalar; her pencerede destekçinin fotoğrafı
+   PICTURE: alacakaranlık gökyüzü, eski şehir silüeti, parke meydan, 4 renkli kule
+   COLOUR and TYPE: mor gece mavisi zemin, altın sarısı yazılar, şeker renkli binalar; Lilita One + Inter
+   LAYOUT: dikey 9:16; üstte başlık+kral, ortada sahne, sağda hediye sütunu */
+:root{--gold:#ffd23f;--ink:#fff;--sky1:#3b2a7a;--sky2:#8a5cb8;--sky3:#f0a2b8}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1d1440}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;user-select:none}
+.lil{font-family:'Lilita One',Impact,sans-serif;letter-spacing:.01em}
+.stroke{-webkit-text-stroke:1.2px #2a124d;paint-order:stroke fill;text-shadow:0 3px 0 #2a124d}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#261a5e 0,var(--sky1) 18%,#6a46a8 50%,var(--sky2) 70%,var(--sky3) 100%)}
+#app.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,-3px)}80%{transform:translate(5px,3px)}}
+header{padding:max(8px,env(safe-area-inset-top)) 8px 4px;position:relative;z-index:6}
+.h1{font-size:clamp(16px,5vw,24px);line-height:1.02;text-align:center;color:#fff}
+.h1 b{color:var(--gold);font-weight:400}
+.mid{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:3px}
+.h2{font-size:clamp(19px,6vw,28px);color:#fff;line-height:1}
+.timer{font:400 18px 'Lilita One',sans-serif;background:#000a;border:2px solid #fff;border-radius:20px;padding:2px 10px;min-width:62px;text-align:center}
+.timer.hot{background:var(--gold);color:#000;animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.12)}}
+.row{display:flex;gap:8px;margin-top:6px;align-items:flex-start}
+.kingbox{width:94px;flex:none;text-align:center}
+.kingbox .t{font-size:13px;color:var(--gold);line-height:1}
+.kingbox .crown{font-size:22px;line-height:1;margin-top:2px}
+.kav{width:60px;height:60px;margin:-6px auto 0;border-radius:50%;border:3px solid var(--gold);background:#5a3a1a;display:flex;align-items:center;justify-content:center;font:400 28px 'Lilita One';color:#d7a86b;overflow:hidden;box-shadow:0 4px 0 #0006}
+.kav img{width:100%;height:100%;object-fit:cover}
+.kingbox .n{font-weight:900;font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kingbox .c{font-weight:900;font-size:12px;color:var(--gold)}
+.info{flex:1;text-align:center}
+.zirve{font-size:17px;color:var(--gold);line-height:1.1}
+.tops{font-weight:900;font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tops span{color:#9fe870;margin-right:6px}
+.rule{font-weight:800;font-size:11.5px;margin-top:2px;opacity:.95}
+.hint{font-weight:900;font-size:12.5px;color:var(--gold);margin-top:3px;min-height:16px;text-shadow:0 1px 0 #0008}
+.last{display:flex;align-items:center;gap:8px;background:#1d1550cc;border-radius:26px;padding:4px 12px 4px 4px;margin-top:5px;min-height:44px;border:1px solid #ffffff22}
+.last .av{width:36px;height:36px;border-radius:50%;flex:none;background:#3a8be0;display:flex;align-items:center;justify-content:center;font:400 18px 'Lilita One';overflow:hidden;border:2px solid #fff}
+.last .av img{width:100%;height:100%;object-fit:cover}
+.last .tx{text-align:left;line-height:1.1;overflow:hidden}
+.last .nm{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.last .nm i{font-style:normal;color:var(--gold)}
+.last .ev{font-weight:900;font-size:12px;color:#d6c8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scene{position:relative;flex:1 1 0;min-height:260px;overflow:hidden}
+.cloud{position:absolute;height:26px;border-radius:30px;background:#e8d9ff;opacity:.85;filter:blur(.3px);box-shadow:0 6px 0 #c6b0ef inset}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:40%;height:180%;left:15%;top:-60%}.cloud::after{width:30%;height:150%;left:48%;top:-45%}
+.c1{width:110px;top:8%;left:-20px;animation:drift 60s linear infinite}
+.c2{width:80px;top:20%;left:40%;animation:drift 80s linear infinite;animation-delay:-30s}
+.c3{width:130px;top:4%;left:65%;animation:drift 70s linear infinite;animation-delay:-50s}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+.city{position:absolute;left:0;right:0;bottom:86px;height:62%;background-repeat:repeat-x;background-position:left bottom;background-size:auto 100%;pointer-events:none}
+.plaza{position:absolute;left:-20%;right:-20%;bottom:0;height:96px;background:repeating-linear-gradient(90deg,#00000026 0 2px,transparent 2px 46px),repeating-linear-gradient(0deg,#00000026 0 2px,transparent 2px 22px),linear-gradient(180deg,#c49a8a,#a77a6c);transform:perspective(220px) rotateX(38deg);transform-origin:50% 100%;border-top:4px solid #8d6155}
+.zline{position:absolute;left:0;right:0;border-top:3px dashed #ffd23fcc;z-index:2}
+.zline span{position:absolute;right:76px;top:-20px;font:400 16px 'Lilita One';color:var(--gold);-webkit-text-stroke:1px #2a124d;paint-order:stroke fill}
+#lanes{position:absolute;left:0;right:72px;bottom:40px;top:0;z-index:3}
+.slot{position:absolute;bottom:0;top:0;transition:left .7s cubic-bezier(.3,1.3,.5,1)}
+.bld{position:absolute;left:9%;right:9%;bottom:44px;display:flex;flex-direction:column;align-items:stretch;filter:drop-shadow(4px 6px 0 #0005)}
+.slot.boost .bld{filter:drop-shadow(0 0 10px #ffd23f) drop-shadow(0 0 3px #fff)}
+.roof{height:14px;margin:0 -4px;border-radius:3px 3px 0 0;position:relative;box-shadow:inset 0 3px 0 #ffffff55}
+.roof::before{content:"";position:absolute;left:8%;right:8%;top:-8px;height:8px;background:repeating-linear-gradient(90deg,#ffffffcc 0 2px,transparent 2px 8px);border-top:2px solid #ffffffcc}
+.fl{position:relative;display:flex;align-items:center;justify-content:center;border-bottom:3px solid #0003;overflow:hidden}
+.fl::before,.fl::after{content:"";position:absolute;top:12%;bottom:12%;width:14%;background:repeating-linear-gradient(180deg,#ffe58a 0 5px,#0000 5px 8px);border-radius:2px;opacity:.95}
+.fl::before{left:6%}.fl::after{right:6%}
+.win{height:72%;aspect-ratio:1;border:3px solid #ffffffdd;border-radius:3px;background:#2a5ea8;display:flex;align-items:center;justify-content:center;overflow:hidden;font:400 20px 'Lilita One';color:#fff;box-shadow:inset 0 -6px 0 #0003}
+.win img{width:100%;height:100%;object-fit:cover}
+.win.h{background:#1ea6e8}
+.win.night{background:linear-gradient(180deg,#0e1640,#2b3c8f)}
+.fl.build{background:repeating-linear-gradient(45deg,#ffd23f 0 8px,#2a2a2a 8px 16px)!important;border-bottom:0}
+.fl.build::before,.fl.build::after{display:none}
+.crane{position:absolute;bottom:100%;left:56%;width:6px;height:70px;background:repeating-linear-gradient(180deg,#ffcc33 0 6px,#d19a00 6px 9px)}
+.crane::before{content:"";position:absolute;top:0;left:-30px;width:70px;height:5px;background:#ffcc33}
+.crane::after{content:"";position:absolute;top:5px;left:28px;width:2px;height:22px;background:#333}
+.base{height:16px;margin:0 -3px;background:#0003;display:flex;justify-content:center}
+.base i{width:24%;height:100%;background:#3b2412;border:2px solid #ffffffaa;border-bottom:0;border-radius:6px 6px 0 0}
+.cnt{position:absolute;left:0;right:0;text-align:center;font:400 18px 'Lilita One';color:#fff;-webkit-text-stroke:1px #2a124d;paint-order:stroke fill;text-shadow:0 2px 0 #2a124d;z-index:4}
+.cnt small{font-size:12px;opacity:.9}
+.ccr{position:absolute;left:0;right:0;text-align:center;font-size:26px;z-index:4}
+.lbl{position:absolute;left:0;right:0;bottom:0;text-align:center;z-index:4}
+.plate{display:inline-flex;align-items:stretch;background:#fff;color:#000;border:2px solid #1a1a1a;border-radius:5px;overflow:hidden;height:30px;box-shadow:0 3px 0 #0006}
+.plate i{font-style:normal;background:#0a3d9e;color:#fff;font:800 8px Inter;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3px 3px;align-items:center}
+.plate i::before{content:"";width:6px;height:6px;border:1px solid #ffd23f;border-radius:50%;margin-bottom:3px}
+.plate span{font:400 21px/30px 'Lilita One';padding:0 8px}
+.lbl .cn{font:400 12px 'Lilita One';color:var(--gold);-webkit-text-stroke:.8px #2a124d;paint-order:stroke fill;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.lbl .kr{font:400 11px 'Lilita One';color:#ffe9a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{position:absolute;left:0;right:72px;bottom:6px;text-align:center;font-weight:900;font-size:12px;color:#fff;opacity:.85;z-index:4}
+.empty{position:absolute;inset:0 72px 40px 0;display:flex;align-items:center;justify-content:center;text-align:center;font:400 26px/1.15 'Lilita One';z-index:5;color:#fff;-webkit-text-stroke:1px #2a124d;paint-order:stroke fill;padding:20px}
+#legend{position:absolute;right:4px;top:6px;width:66px;z-index:5;display:flex;flex-direction:column;gap:6px;align-items:center}
+#legend .g{text-align:center;width:100%}
+#legend .g img,#legend .g .e{width:44px;height:44px;object-fit:contain;display:block;margin:0 auto;font-size:34px;line-height:44px;filter:drop-shadow(0 3px 0 #0005)}
+#legend .g b{display:block;font:400 11.5px/1.05 'Lilita One';color:#fff;-webkit-text-stroke:.8px #2a124d;paint-order:stroke fill}
+#legend .g.hot b{color:var(--gold)}
+.float{position:absolute;font:400 15px 'Lilita One';color:#fff;-webkit-text-stroke:1px #2a124d;paint-order:stroke fill;pointer-events:none;animation:up 1.3s ease-out forwards;z-index:7;white-space:nowrap;display:flex;align-items:center;gap:3px}
+.float img{width:26px;height:26px;object-fit:contain}
+@keyframes up{to{transform:translateY(-55px);opacity:0}}
+#claim{position:absolute;left:6px;right:78px;top:6px;z-index:8;background:var(--gold);color:#000;border:3px solid #2a124d;border-radius:14px;padding:5px 8px;text-align:center;font-weight:900;font-size:12px;line-height:1.2;box-shadow:0 5px 0 #0007;animation:pulse .45s infinite alternate}
+#claim b{font:400 20px/1 'Lilita One';display:block}
+#claim.hide{display:none}
+.likes{flex:none;margin:0 8px max(6px,env(safe-area-inset-bottom)) 60px;background:#0007;border-radius:10px;padding:4px 10px;font-size:11px;font-weight:800}
+.likes .bar{height:6px;background:#0008;border-radius:5px;margin-top:3px;overflow:hidden}
+.likes .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff5fa2,var(--gold));transition:width .3s}
+#banner{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.5);opacity:0;pointer-events:none;z-index:20;text-align:center;width:92vw;transition:all .25s}
+#banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#banner .bx{background:linear-gradient(180deg,#fff,#ffe9a8);color:#2a124d;border:4px solid #2a124d;border-radius:22px;padding:12px 10px;box-shadow:0 8px 0 #0009}
+#banner img{width:110px;height:110px;object-fit:contain;display:block;margin:0 auto 4px}
+#banner h2{font:400 clamp(30px,10vw,50px)/1 'Lilita One';color:#d7141a}
+#banner p{font-weight:900;font-size:clamp(15px,4.6vw,20px);margin-top:6px;word-break:break-word}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:19;transition:opacity .4s}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:21;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#gear{position:fixed;left:8px;bottom:max(6px,env(safe-area-inset-bottom));z-index:30;width:44px;height:44px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:20px;cursor:pointer}
+#dot{position:fixed;left:44px;bottom:max(34px,calc(env(safe-area-inset-bottom) + 34px));width:12px;height:12px;border-radius:50%;background:#888;z-index:31;border:2px solid #fff}
+#dot.on{background:#33e07a}#dot.err{background:#ff3b3b}
+#start{position:fixed;inset:0;z-index:35;background:linear-gradient(180deg,#261a5e,#6a46a8 60%,#f0a2b8);display:flex;flex-direction:column;justify-content:center;padding:24px;gap:12px;text-align:center}
+#start.hide{display:none}
+#start h1{font:400 clamp(44px,14vw,68px)/1 'Lilita One';-webkit-text-stroke:2px #2a124d;paint-order:stroke fill;text-shadow:0 5px 0 #2a124d}
+#start input{font:800 20px Inter;padding:14px;border-radius:14px;border:3px solid #fff;background:#fff;color:#000;text-align:center;min-height:56px;width:100%}
+#start p{font-size:13px;opacity:.95;line-height:1.4;font-weight:600}
+#panel{position:fixed;inset:0;z-index:40;background:#000e;overflow:auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px;user-select:text}
+#panel.hide{display:none}
+#panel h3{font:400 28px 'Lilita One';margin-bottom:6px}
+#panel h4{margin:16px 0 6px;color:var(--gold);font-size:14px}
+#panel p{font-size:13px;opacity:.8;line-height:1.4}
+#panel label{display:block;font-size:12px;opacity:.8;margin:8px 0 3px}
+#panel input,#panel select{width:100%;font:16px Inter;padding:10px;border-radius:10px;border:1px solid #555;background:#1a1a1a;color:#fff;min-height:44px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.b{min-height:44px;border:0;border-radius:10px;background:#333;color:#fff;font:800 14px Inter;cursor:pointer;padding:8px}
+.b:focus-visible{outline:2px solid var(--gold)}
+.b.y{background:var(--gold);color:#000}.b.r{background:#d7141a}
+#start .b{min-height:56px;font-size:18px}
+#raw{font:11px ui-monospace,monospace;background:#111;border-radius:8px;padding:8px;max-height:160px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin-top:6px}
+#status{font-weight:800;margin-top:8px}
+#closing{position:fixed;inset:0;z-index:45;background:radial-gradient(ellipse at 50% 30%,#ffb300,#b35c00 60%,#3a1800);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}
+#closing.hide{display:none}
+#closing img{width:200px;height:200px;object-fit:contain}
+#closing .lion{font-size:150px;line-height:1}
+#closing h1{font:400 clamp(44px,13vw,72px)/1 'Lilita One';-webkit-text-stroke:2px #3a1800;paint-order:stroke fill}
+#closing p{font-weight:900;font-size:clamp(18px,5.5vw,26px)}
+#closing .cd{font:400 80px/1 'Lilita One'}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <div class="h1 lil stroke">PLAKANI YORUMA YAZ, <b>EKRANA ÇIK!</b><br>BEĞENİ AT, <b>BİNAN YÜKSELSİN!</b></div>
+  <div class="mid"><div class="h2 lil stroke">PLAKA SAVAŞI · TUR <span id="round">1</span></div><div class="timer" id="timer">3:00</div></div>
+  <div class="row">
+   <div class="kingbox"><div class="t lil stroke">YAYININ KRALI</div><div class="crown">👑</div><div class="kav" id="kav">?</div><div class="n" id="kname">Hediye bekleniyor</div><div class="c" id="kcoin">0 🪙</div></div>
+   <div class="info">
+    <div class="zirve lil stroke" id="zirveTxt">ZİRVE 200 TUĞLA</div>
+    <div class="tops" id="tops"></div>
+    <div class="rule">Plakanı yaz: katıl · Takip ve beğeni de tuğla koyar</div>
+    <div class="hint" id="hint"></div>
+    <div class="last" id="last"><div class="av">🧱</div><div class="tx"><div class="nm lil">İlk tuğlayı sen koy!</div><div class="ev">Yoruma plaka yaz: 34, 06, 35…</div></div></div>
+   </div>
+  </div>
+ </header>
+ <div id="scene">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="city" id="city"></div>
+  <div class="plaza"></div>
+  <div class="zline" id="zline"><span>ZİRVE</span></div>
+  <div id="lanes"></div>
+  <div id="legend"></div>
+  <div id="claim" class="hide"></div>
+  <div class="empty" id="empty">YORUMA PLAKANI YAZ<br>İLK TUĞLAYI KOY! 🧱</div>
+  <div class="more" id="more"></div>
+ </div>
+ <div class="likes"><span id="liketxt">❤️ Beğeni hedefi: 0 / 500 → NİTRO YAĞMURU</span><div class="bar"><i id="likebar" style="width:0"></i></div></div>
+</div>
+<div id="flash"></div>
+<div id="banner"><div class="bx"><img id="bi" alt="" hidden><h2 id="bh"></h2><p id="bp"></p></div></div>
+<div id="closing" class="hide"><div id="clImg" class="lion">🦁</div><h1>ASLAN GELDİ!</h1><p id="clWho"></p><div class="cd" id="clCd">10</div><p id="clMsg">Yayın kapanıyor…</p><button class="b" id="clBack" style="margin-top:14px">↩️ Oyuna geri dön</button></div>
+<div id="start"><h1>PLAKA<br>SAVAŞI</h1><p>TikTok'ta yayını (Mobil oyun / ekran paylaşımı) başlat, sonra kullanıcı adını yaz.</p>
+ <input id="sUser" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@kullaniciadin">
+ <button class="b y" id="sGo">🔴 Yayına bağlan ve başla</button>
+ <button class="b" id="sDemo">🤖 Sadece dene (demo)</button>
+ <p id="sMsg"></p></div>
+<button id="gear" aria-label="Ayarlar">⚙️</button><div id="dot"></div>
+
+<div id="panel" class="hide">
+ <h3>⚙️ Kurulum</h3>
+ <p>TikTok kullanıcı adını ve hediye servisinin API anahtarını gir. Önce TikTok'ta yayını başlat, sonra "Bağlan"a bas. Ayarlar sadece bu telefonda saklanır.</p>
+ <label for="cUser">TikTok kullanıcı adın (@ olmadan)</label><input id="cUser" autocomplete="off" autocapitalize="off" placeholder="kullaniciadi">
+ <label for="cProv">Hediye servisi</label><select id="cProv"><option value="relay">Kendi sunucum (ücretsiz)</option><option value="tiktool">TikTool (tik.tools)</option><option value="euler">Euler Stream</option><option value="custom">Özel WebSocket adresi</option></select>
+ <label for="cKey">API anahtarı (bir kere gir, telefonda saklanır)</label><input id="cKey" autocomplete="off" autocapitalize="off" placeholder="servisten aldığın anahtar">
+ <label for="cUrl">Sunucu adresi (kendi sunucunda boş bırak) / özel wss adresi</label><input id="cUrl" autocomplete="off" autocapitalize="off" placeholder="wss://...?uniqueId={user}&apiKey={key}">
+ <div class="btns"><button class="b y" id="bConn">🔌 Bağlan</button><button class="b" id="bDisc">Bağlantıyı kes</button></div>
+ <div id="status">Bağlı değil</div>
+ <h4>Oyun ayarları</h4>
+ <div class="btns" style="margin-top:0">
+  <div><label for="cDur">Tur süresi (saniye)</label><input id="cDur" type="number" min="30" value="180"></div>
+  <div><label for="cTarget">Zirve (tuğla)</label><input id="cTarget" type="number" min="40" value="200"></div>
+  <div><label for="cTpc">1 jeton = kaç tuğla</label><input id="cTpc" type="number" min="1" value="2"></div>
+  <div><label for="cTurbo">Turbo eşiği (jeton)</label><input id="cTurbo" type="number" min="1" value="30"></div>
+  <div><label for="cBomb">Anında zirve eşiği (jeton)</label><input id="cBomb" type="number" min="1" value="100"></div>
+  <div><label for="cMega">Mega eşiği (jeton)</label><input id="cMega" type="number" min="1" value="1000"></div>
+  <div><label for="cClaim">Zirve geri sayımı (sn)</label><input id="cClaim" type="number" min="3" value="10"></div>
+  <div><label for="cLike">Beğeni hedefi</label><input id="cLike" type="number" min="50" value="500"></div>
+ </div>
+ <div class="btns"><button class="b" id="bSound">🔊 Ses: Açık</button><button class="b" id="bFull">⛶ Tam ekran</button><button class="b" id="bLion">🦁 Aslan = yayını kapat: Açık</button><button class="b" id="bDemo">🤖 Demo kalabalık: Kapalı</button><button class="b r" id="bReset" style="grid-column:1/-1">🔄 Turu sıfırla</button></div>
+ <h4>🧪 Test (yayın açmadan dene)</h4>
+ <div class="btns"><button class="b" data-t="c">💬 Rastgele plaka yorumu</button><button class="b" data-t="l">❤️ 100 beğeni</button><button class="b" data-t="f">➕ Takip</button><button class="b" data-t="1">🌹 Gül 1</button><button class="b" data-t="10">🍩 Donut 30</button><button class="b" data-t="100">🫶 100 (ANINDA ZİRVE)</button><button class="b" data-t="1000">🌌 Galaksi 1000 (MEGA)</button><button class="b" data-t="c2">⚔️ Rakip il 100 atsın</button><button class="b r" data-t="lion" style="grid-column:1/-1">🦁 Aslan (yayın kapat)</button></div>
+ <h4>Son gelen ham mesajlar</h4>
+ <p>Bağlandıktan sonra hediye geliyor ama oyunda görünmüyorsa buradaki yazıyı kopyalayıp bana gönder, uyarlarım.</p>
+ <div id="raw">(henüz mesaj yok)</div>
+ <div class="btns"><button class="b y" id="bClose" style="grid-column:1/-1">▶️ Kapat ve oyuna dön</button></div>
+</div>
+
+<script>
+{
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const CITIES='Adana,Adıyaman,Afyonkarahisar,Ağrı,Amasya,Ankara,Antalya,Artvin,Aydın,Balıkesir,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Isparta,Mersin,İstanbul,İzmir,Kars,Kastamonu,Kayseri,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,Kahramanmaraş,Mardin,Muğla,Muş,Nevşehir,Niğde,Ordu,Rize,Sakarya,Samsun,Siirt,Sinop,Sivas,Tekirdağ,Tokat,Trabzon,Tunceli,Şanlıurfa,Uşak,Van,Yozgat,Zonguldak,Aksaray,Bayburt,Karaman,Kırıkkale,Batman,Şırnak,Bartın,Ardahan,Iğdır,Yalova,Karabük,Kilis,Osmaniye,Düzce'.split(',');
+const LOW=CITIES.map(c=>c.toLocaleLowerCase('tr'));
+const pad=n=>String(n).padStart(2,'0');
+const CN=p=>CITIES[p-1];
+const UP=s=>s.toLocaleUpperCase('tr');
+const COLS=['#8a46e0','#f28a1c','#9ccc1c','#e04fb3','#1fb5a8','#3d7be0','#e5483f','#d9a91a','#6a5be8','#14a3d6'];
+const SLOTS=4;
+
+/* ---------- ayarlar ---------- */
+const CFG_KEY='plaka_cfg_v2';
+let cfg={user:'',prov:'tiktool',key:'',url:'',dur:180,target:200,tpc:2,turbo:30,bomb:100,mega:1000,claim:10,lion:29999,lionClose:true,like:500,sound:true};
+try{const old=JSON.parse(localStorage.getItem('plaka_cfg_v1')||'{}');['user','prov','key','url','sound','lionClose'].forEach(k=>{if(old[k]!=null)cfg[k]=old[k]})}catch(e){}
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(CFG_KEY)||'{}'))}catch(e){}
+let champs={};try{champs=JSON.parse(localStorage.getItem('plaka_champs')||'{}')}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg))}catch(e){}};
+['User','Prov','Key','Url','Dur','Target','Tpc','Turbo','Bomb','Mega','Claim','Like'].forEach(k=>{const el=$('c'+k),f=k.toLowerCase();el.value=cfg[f];el.onchange=()=>{cfg[f]=el.type==='number'?Math.max(+el.min||0,+el.value||0):el.value.trim();saveCfg();renderLegend();$('zirveTxt').textContent=`ZİRVE ${cfg.target} TUĞLA`}});
+
+/* ---------- görseller ---------- */
+let GIMG={};try{GIMG=JSON.parse(localStorage.getItem('plaka_gimg')||'{}')}catch(e){}
+const AV={};
+function httpsList(x){return(typeof x==='string'&&/^https:\/\//.test(x))?[x]:Array.isArray(x)?x.filter(z=>typeof z==='string'&&/^https:\/\//.test(z)):[]}
+function imgScore(u){const m=u.match(/(\d{2,4})x(\d{2,4})/)||u.match(/:(\d{2,4}):(\d{2,4})/)||u.match(/[_~-](\d{3,4})(?:\D|$)/);return(m?+m[1]:150)+(/\.png/i.test(u)?5:0)}
+function collect(o,keyRe,skipRe){const c=[];(function walk(x,dep){if(!x||typeof x!=='object'||dep>5)return;for(const k in x){const v=x[k];if(skipRe&&skipRe.test(k))continue;if(keyRe.test(k))c.push(...httpsList(v));if(v&&typeof v==='object')walk(v,dep+1)}})(o,0);return c}
+const findImg=o=>collect(o,/picture|image|icon|url/i,/user|profile|avatar|badge|sender/i).sort((a,b)=>imgScore(b)-imgScore(a))[0]||'';
+const findAvatar=u=>collect(u,/avatar|profile|picture|url/i,/badge|frame/i).sort((a,b)=>imgScore(b)-imgScore(a))[0]||'';
+function rememberGift(name,dia,url){if(!url)return;if(GIMG[name]&&GIMG[name].u===url)return;GIMG[name]={u:url,d:dia};try{localStorage.setItem('plaka_gimg',JSON.stringify(GIMG))}catch(e){}renderLegend()}
+function giftPic(name,dia){const g=GIMG[name];if(g)return g.u;const near=Object.entries(GIMG).filter(([,v])=>v.d<=dia).sort((a,b)=>b[1].d-a[1].d)[0];return near?near[1].u:''}
+function picFor(min,max){const c=Object.entries(GIMG).filter(([,v])=>v.d>=min&&v.d<max).sort((a,b)=>a[1].d-b[1].d)[0];return c?c[1].u:''}
+const isLion=(g,d)=>/aslan|lion/i.test(g)||d>=cfg.lion;
+function lionPic(){const e=Object.entries(GIMG).find(([k,v])=>isLion(k,v.d));return e?e[1].u:''}
+const imgTag=(u,cls='')=>`<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" class="${cls}">`;
+function renderLegend(){const T=[[1,5,`+${cfg.tpc} TUĞLA`,'🌹'],[5,cfg.turbo,`+${5*cfg.tpc} TUĞLA`,'💗'],[cfg.turbo,cfg.bomb,`+${cfg.turbo*cfg.tpc} TURBO`,'🍩'],[cfg.bomb,cfg.mega,'ANINDA ZİRVE','🫶'],[cfg.mega,cfg.lion,'MEGA ZİRVE','🌌']];
+ $('legend').innerHTML=T.map(([a,b,t,e],i)=>{const u=picFor(a,b);return `<div class="g${i>=3?' hot':''}">${u?imgTag(u):`<span class="e">${e}</span>`}<b>${t}</b></div>`}).join('')+`<div class="g hot">${lionPic()?imgTag(lionPic()):'<span class="e">🦁</span>'}<b>${cfg.lionClose?'YAYIN KAPANIR':'MEGA ZİRVE'}</b></div>`}
+
+/* ---------- arka plan: eski şehir silüeti (özgün çizim) ---------- */
+function rnd(seed){let x=seed;return()=>{x=(x*9301+49297)%233280;return x/233280}}
+function citySVG(){const r=rnd(7),W=900,H=300;let o=`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}' viewBox='0 0 ${W} ${H}'>`;
+ o+=`<path d='M0 ${H} L0 210 Q120 170 260 200 T520 190 T900 205 L900 ${H}Z' fill='#7d58b0' opacity='.55'/>`;
+ const mosque=(x,s)=>{let g=`<g fill='#5a3e8f'>`;g+=`<rect x='${x-60*s}' y='${H-70*s}' width='${120*s}' height='${70*s}'/>`;g+=`<path d='M${x-45*s} ${H-70*s} A${45*s} ${45*s} 0 0 1 ${x+45*s} ${H-70*s}Z'/>`;
+  g+=`<path d='M${x-80*s} ${H-40*s} A${22*s} ${22*s} 0 0 1 ${x-36*s} ${H-40*s}Z'/><path d='M${x+36*s} ${H-40*s} A${22*s} ${22*s} 0 0 1 ${x+80*s} ${H-40*s}Z'/><rect x='${x-80*s}' y='${H-40*s}' width='${160*s}' height='${40*s}'/>`;
+  [-1,1].forEach(d=>{const mx=x+d*92*s;g+=`<rect x='${mx-4*s}' y='${H-170*s}' width='${8*s}' height='${170*s}'/><polygon points='${mx-5*s},${H-170*s} ${mx+5*s},${H-170*s} ${mx},${H-200*s}'/><rect x='${mx-7*s}' y='${H-130*s}' width='${14*s}' height='${4*s}'/>`});
+  g+=`<rect x='${x-1.5*s}' y='${H-130*s}' width='${3*s}' height='${16*s}'/></g>`;return g};
+ o+=mosque(170,1)+mosque(640,.85);
+ o+=`<g fill='#5a3e8f'><rect x='420' y='${H-150}' width='34' height='150'/><polygon points='414,${H-150} 460,${H-150} 437,${H-200}'/><rect x='416' y='${H-158}' width='42' height='8'/></g>`;
+ for(let i=0;i<9;i++){o+=`<rect x='${428}' y='${H-140+i*14}' width='6' height='6' fill='#ffd98a' opacity='.7'/><rect x='${440}' y='${H-140+i*14}' width='6' height='6' fill='#ffd98a' opacity='.5'/>`}
+ let x=0;while(x<W){const w=22+r()*30,h=28+r()*40;o+=`<rect x='${x}' y='${H-h}' width='${w}' height='${h}' fill='#c9a7d8'/><polygon points='${x-3},${H-h} ${x+w+3},${H-h} ${x+w/2},${H-h-14}' fill='#b8443a'/>`;
+  for(let wy=H-h+8;wy<H-8;wy+=12)for(let wx=x+5;wx<x+w-6;wx+=9)o+=`<rect x='${wx}' y='${wy}' width='4' height='5' fill='${r()<.6?'#ffe08a':'#6d5a8c'}'/>`;x+=w+2+r()*6}
+ [[10,190],[60,150],[820,170],[860,210]].forEach(([bx,bh])=>{o+=`<rect x='${bx}' y='${H-bh}' width='40' height='${bh}' fill='#4a3680'/>`;for(let wy=H-bh+8;wy<H-6;wy+=10)for(let wx=bx+5;wx<bx+36;wx+=8)o+=`<rect x='${wx}' y='${wy}' width='4' height='5' fill='#ffd98a' opacity='${(.3+r()*.6).toFixed(2)}'/>`});
+ return `url("data:image/svg+xml,${encodeURIComponent(o+'</svg>')}")`}
+$('city').style.backgroundImage=citySVG();
+
+/* ---------- ses ---------- */
+let AC=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type='square',vol=.08,slide=0){const a=AC;if(!a||!cfg.sound)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime);if(slide)o.frequency.exponentialRampToValueAtTime(slide,a.currentTime+d);g.gain.setValueAtTime(vol,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}
+function boom(){const a=AC;if(!a||!cfg.sound)return;const n=a.sampleRate*.8,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=600;s.buffer=b;g.gain.value=.5;s.connect(f).connect(g).connect(a.destination);s.start()}
+const SND={blip:()=>tone(880,.08,'square',.05),brick:()=>{tone(300,.06,'square',.06);setTimeout(()=>tone(500,.06,'square',.05),60)},turbo:()=>tone(200,.5,'sawtooth',.07,1200),bomb:()=>{boom();tone(120,.6,'sawtooth',.06,40)},win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.25,'triangle',.1),i*140)),tick:()=>tone(1200,.05,'sine',.06)};
+
+/* ---------- oyun durumu ---------- */
+let G,round=1;const userCity={},userName={};let lastChat={};
+function newRound(){G={claim:null,pts:{},contrib:{},cityKing:{},kings:{},likes:0,likeGoal:cfg.like,likeAcc:{},start:Date.now(),state:'run',boost:{}};$('round').textContent=round;
+ slots.forEach(o=>o.el.remove());slots.clear();$('empty').style.display='';renderLikes();renderKing();$('zirveTxt').textContent=`ZİRVE ${cfg.target} TUĞLA`}
+const sorted=()=>Object.keys(G.pts).map(Number).sort((a,b)=>G.pts[b]-G.pts[a]);
+function addPts(p,v,uid){G.pts[p]=Math.max(0,(G.pts[p]||0)+v);if(uid&&v>0){G.contrib[p]=G.contrib[p]||{};G.contrib[p][uid]=(G.contrib[p][uid]||0)+v}}
+function title(t){return t>=500?'Ağa':t>=100?'Usta':t>=20?'Kalfa':'Çırak'}
+function setLast(uid,name,text){const a=AV[uid];const tot=Object.values(G.contrib).reduce((s,c)=>s+(c[uid]||0),0);
+ $('last').innerHTML=`<div class="av" style="background:${COLS[name.length%COLS.length]}">${a?imgTag(a):esc(name[0]||'?').toUpperCase()}</div><div class="tx"><div class="nm lil">${esc(name)} <i>${title(tot)}</i></div><div class="ev">${esc(text)}</div></div>`}
+function joinCity(uid,name,p){const was=userCity[uid];userCity[uid]=p;if(was!==p){addPts(p,1,uid);floatAt(p,`+ ${name}`);setLast(uid,name,`${pad(p)} ${UP(CN(p))} +1 tuğla`)}}
+function cityFor(uid){if(userCity[uid])return userCity[uid];const ranked=sorted();const p=ranked.length?ranked[ranked.length-1]:34;userCity[uid]=p;return p}
+function seen(uid,name,av){userName[uid]=name;if(av)AV[uid]=av}
+
+function onChat(uid,name,text){if(G.state!=='run')return;const t=String(text).toLocaleLowerCase('tr');let p=0;const m=t.match(/(^|\D)(\d{1,2})(?!\d)/);if(m&&+m[2]>=1&&+m[2]<=81)p=+m[2];else{const i=LOW.findIndex(c=>t.includes(c));if(i>=0)p=i+1}
+ if(!p)return;const now=Date.now();if(userCity[uid]===p&&now-(lastChat[uid]||0)<5000)return;lastChat[uid]=now;joinCity(uid,name,p);SND.blip()}
+function onFollow(uid,name){if(G.state!=='run')return;const p=cityFor(uid);addPts(p,3,uid);floatAt(p,`➕ ${name} +3`);setLast(uid,name,`Takip etti! ${pad(p)} ${UP(CN(p))} +3 tuğla`);SND.brick()}
+function onLike(uid,name,n){if(G.state!=='run')return;n=Math.min(+n||1,300);const p=cityFor(uid);G.likeAcc[p]=(G.likeAcc[p]||0)+n;const step=Math.floor(G.likeAcc[p]/100);
+ if(step>0){G.likeAcc[p]-=step*100;addPts(p,step,uid);floatAt(p,`❤️ +${step} tuğla`);setLast(uid,name,`100 beğeni! ${pad(p)} ${UP(CN(p))} +${step} tuğla`)}
+ G.likes+=n;if(G.likes>=G.likeGoal){G.likeGoal+=cfg.like;sorted().forEach(c=>addPts(c,Math.max(2,Math.round(cfg.target*.03))));banner('⚡ NİTRO YAĞMURU!','Beğeni hedefi doldu, bütün binalara tuğla yağdı! Sıradaki: '+G.likeGoal);confetti(40);SND.turbo()}renderLikes()}
+function onGift(uid,name,gift,dia,img){if(G.state!=='run')return;const pic=img||giftPic(gift,dia);const p=cityFor(uid);dia=Math.max(1,dia);const t=dia*cfg.tpc;
+ if(cfg.lionClose&&isLion(gift,dia)){closeStream(name,p,pic);return}
+ addPts(p,t,uid);G.kings[uid]={name,d:(G.kings[uid]?.d||0)+dia};const ck=G.cityKing[p];if(!ck||G.kings[uid].d>ck.d)G.cityKing[p]={name,d:G.kings[uid].d};renderKing();
+ floatAt(p,`+${t} tuğla`,pic);setLast(uid,name,`${gift} → ${pad(p)} ${UP(CN(p))} +${t} tuğla`);
+ if(dia>=cfg.mega){sorted().filter(c=>c!==p).forEach(c=>{G.pts[c]*=.85});shake();flash();SND.bomb();claim(p,name,pic,true);banner('☢️ MEGA ZİRVE!',`${name} (${pad(p)} ${CN(p)}) herkesi sarstı ve zirveye kilitlendi! ${gift}`,3500,pic);confetti(80)}
+ else if(dia>=cfg.bomb){shake();SND.bomb();claim(p,name,pic,false)}
+ else if(dia>=cfg.turbo){G.boost[p]=Date.now()+2500;SND.turbo();banner('🔥 TURBO!',`${name} → ${pad(p)} ${CN(p)} · ${gift}`,1800,pic)}
+ else SND.brick()}
+function claim(p,name,pic,mega){const c=G.claim;
+ if(c&&c.p===p){c.name=name;if(mega)c.until=Math.max(c.until,Date.now()+cfg.claim*1000);return}
+ const steal=!!c;G.claim={p,name,until:Date.now()+cfg.claim*1000};
+ if(!mega)banner(steal?'⚔️ REKABET DEVAM!':'👑 ANINDA ZİRVE!',steal?`${name}, ${pad(p)} ${CN(p)} için kapıştı! Sayaç sıfırlandı.`:`${name} → ${pad(p)} ${CN(p)}: ${cfg.claim} sn içinde başka il ${cfg.bomb} jeton atmazsa KAZANIR!`,2600,pic)}
+
+/* ---------- çizim ---------- */
+const slots=new Map();
+function slotEl(p){if(slots.has(p))return slots.get(p);const el=document.createElement('div');el.className='slot';
+ el.innerHTML=`<div class="ccr" hidden>👑</div><div class="cnt"></div><div class="bld"></div><div class="lbl"><div class="plate"><i>TR</i><span>${pad(p)}</span></div>${champs[p]?`<div class="kr">🏆 ${champs[p]} şampiyonluk</div>`:''}<div class="cn"></div><div class="kr"></div></div>`;
+ $('lanes').appendChild(el);const o={el,bld:el.querySelector('.bld'),cnt:el.querySelector('.cnt'),ccr:el.querySelector('.ccr'),cn:el.querySelector('.cn'),kr:el.querySelector('.lbl > .kr:last-child'),sig:''};slots.set(p,o);return o}
+function avatarsFor(p){const c=G.contrib[p]||{};return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([u])=>u)}
+function draw(){const all=sorted(),top=all.slice(0,SLOTS),L=$('lanes'),LH=L.clientHeight,W=100/SLOTS;
+ const maxFl=8,per=cfg.target/maxFl,fh=Math.max(18,Math.min(54,(LH-44-14-60)/maxFl));
+ $('zline').style.top=(LH-44-16-fh*maxFl-14)+'px';
+ $('empty').style.display=all.length?'none':'';
+ slots.forEach((o,p)=>{if(!top.includes(p)){o.el.remove();slots.delete(p)}});
+ top.forEach((p,i)=>{const o=slotEl(p);o.el.style.left=(i*W)+'%';o.el.style.width=W+'%';const pts=Math.min(cfg.target,G.pts[p]);
+  const full=Math.floor(pts/per),frac=(pts-full*per)/per,col=COLS[p%COLS.length];const avs=avatarsFor(p);
+  const sig=[full,Math.round(frac*10),avs.slice(0,full).join(),i===0,(G.boost[p]||0)>Date.now()].join('|');
+  if(sig!==o.sig){o.sig=sig;let h=`<div class="roof" style="background:${col}"></div>`;
+   if(frac>0.02)h+=`<div class="fl build" style="height:${Math.max(6,frac*fh)}px"></div>`;
+   for(let f=full-1;f>=0;f--){const u=avs[f%Math.max(1,avs.length)];const a=u&&AV[u];const nm=u?userName[u]||'?':'';
+    const inner=a?imgTag(a):(f%3===1?'H':(nm?esc(nm[0]).toUpperCase():''));const cls=a?'':(f%3===1?' h':(nm?'':' night'));
+    h+=`<div class="fl" style="height:${fh}px;background:linear-gradient(90deg,${col}ee,${col} 30%,${col} 70%,${col}bb)"><div class="win${cls}">${inner}</div></div>`}
+   h+=`<div class="base" style="background:${col}"><i></i></div>`;o.bld.innerHTML=h;if(i===0&&!G.claim)o.bld.insertAdjacentHTML('afterbegin','<div class="crane"></div>')}
+  const bh=44+16+full*fh+(frac>0.02?Math.max(6,frac*fh):0)+14;o.cnt.style.bottom=(bh+6)+'px';o.cnt.innerHTML=`${Math.floor(G.pts[p])}<small>/${cfg.target}</small>`;
+  const k=(G.claim&&G.claim.p===p);o.ccr.hidden=!k;o.ccr.style.bottom=(bh+30)+'px';o.el.classList.toggle('boost',(G.boost[p]||0)>Date.now());
+  const n=Object.keys(G.contrib[p]||{}).length;o.cn.textContent=`${CN(p)} · ${n} kişi`;const ck=G.cityKing[p];o.kr.textContent=ck?`Kral ${ck.name}`:'Kral yok';});
+ $('more').textContent=all.length>SLOTS?`+${all.length-SLOTS} il daha yarışıyor`:'';
+ $('tops').innerHTML=all.length?'Zirveler '+all.slice(0,4).map(p=>`<span>${pad(p)} ${esc(CN(p))} ${Math.floor(G.pts[p])}</span>`).join(''):'Zirveler: henüz kimse yok';
+ let h='';if(all.length>=2){const gap=G.pts[all[0]]-G.pts[all[1]];const need=Math.max(1,Math.ceil((gap+1)/cfg.tpc));h=`⚡ ${pad(all[1])} ${UP(CN(all[1]))} liderliğe ${need} jeton uzakta! 🎁`}
+ else if(all.length===1)h=`🏁 ${pad(all[0])} ${UP(CN(all[0]))} tek başına! Rakip il yok mu?`;$('hint').textContent=h;drawClaim()}
+function renderKing(){const ks=Object.entries(G.kings).sort((a,b)=>b[1].d-a[1].d)[0];if(!ks){$('kav').innerHTML='?';$('kname').textContent='Hediye bekleniyor';$('kcoin').textContent='0 🪙';return}
+ const[u,k]=ks;$('kav').innerHTML=AV[u]?imgTag(AV[u]):esc(k.name[0]||'?').toUpperCase();$('kname').textContent=k.name;$('kcoin').textContent=`${k.d.toLocaleString('tr-TR')} 🪙`}
+function renderLikes(){const prev=G.likeGoal-cfg.like;const pr=(G.likes-prev)/cfg.like*100;$('liketxt').textContent=`❤️ Beğeni hedefi: ${G.likes} / ${G.likeGoal} → NİTRO YAĞMURU`;$('likebar').style.width=Math.max(0,Math.min(100,pr))+'%'}
+function floatAt(p,t,img){const o=slots.get(p);const d=document.createElement('div');d.className='float';if(img){d.innerHTML=imgTag(img)}d.append(t);
+ if(o){d.style.bottom=(parseFloat(o.cnt.style.bottom)||80)+50+'px';d.style.left=`calc(${parseFloat(o.el.style.left)||0}% + 2px)`}else{d.style.bottom='50%';d.style.left='30%'}$('lanes').appendChild(d);setTimeout(()=>d.remove(),1300)}
+let bt;function banner(h,p,ms=2200,img){const bi=$('bi');if(img){bi.src=img;bi.hidden=false}else bi.hidden=true;$('bh').textContent=h;$('bp').textContent=p;$('banner').classList.add('on');clearTimeout(bt);bt=setTimeout(()=>$('banner').classList.remove('on'),ms)}
+function shake(){const s=$('app');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
+function flash(){const f=$('flash');f.style.opacity=.85;setTimeout(()=>f.style.opacity=0,120)}
+function confetti(n){const C=['#ffd23f','#fff','#e04fb3','#9ccc1c','#3d7be0'];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=pick(C);c.style.animationDelay=Math.random()*.8+'s';c.style.animationDuration=2+Math.random()*2+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}}
+function drawClaim(){const el=$('claim'),c=G.claim;if(!c||G.state!=='run'){el.classList.add('hide');return}const s=Math.max(0,Math.ceil((c.until-Date.now())/1000));
+ el.classList.remove('hide');el.innerHTML=`<b>👑 ${pad(c.p)} ${esc(UP(CN(c.p)))} ZİRVEYE ÇIKIYOR · ${s}</b>Başka il ${cfg.bomb}+ jeton atarsa yarış devam eder! ⚔️`}
+
+/* ---------- tur döngüsü ---------- */
+let lastSec=-1;
+function loop(){if(G.state==='run'){const left=Math.max(0,cfg.dur-(Date.now()-G.start)/1000),s=Math.ceil(left);
+ $('timer').textContent=`${Math.floor(s/60)}:${pad(s%60)}`;$('timer').classList.toggle('hot',s<=10);
+ if(s<=10&&s!==lastSec&&s>0){SND.tick();if(s===10)banner('⏰ SON 10 SANİYE!','Şimdi hediye atmazsan iline kaybettirirsin!',1500)}lastSec=s;
+ const all=sorted();let winner=all.find(p=>G.pts[p]>=cfg.target);if(G.claim&&(Date.now()>=G.claim.until||left<=0))winner=G.claim.p;
+ if(winner||left<=0){if(all.length)finish(winner||all[0]);else G.start=Date.now()}
+ draw()}requestAnimationFrame(loop)}
+function finish(p){G.state='win';G.claim=null;drawClaim();G.pts[p]=Math.max(G.pts[p],cfg.target);draw();champs[p]=(champs[p]||0)+1;try{localStorage.setItem('plaka_champs',JSON.stringify(champs))}catch(e){}
+ const k=G.cityKing[p];SND.win();confetti(120);
+ banner(`🏆 ${pad(p)} ${UP(CN(p))} ZİRVEDE!`,(k?`${CN(p)} kralı: ${k.name} (${k.d.toLocaleString('tr-TR')} jeton)`:'Hediyesiz zafer!')+` · ${champs[p]}. şampiyonluk`,9500);
+ let c=10;$('timer').textContent='🏆';const iv=setInterval(()=>{c--;$('hint').textContent=c>0?`🔄 Yeni tur ${c} saniye sonra başlıyor! Plakanı hazırla…`:'';$('timer').textContent=c>0?c:'GO';if(c<=0){clearInterval(iv);round++;newRound();banner('🏁 YENİ TUR!','Yoruma plakanı yaz, ilk tuğlayı koy!',1800)}},1000)}
+let clIv=null;
+function closeStream(name,p,pic){G.state='closed';G.claim=null;$('claim').classList.add('hide');SND.bomb();setTimeout(()=>SND.win(),400);confetti(150);
+ const ci=$('clImg');if(pic){ci.className='';ci.innerHTML=imgTag(pic)}else{ci.className='lion';ci.textContent='🦁'}
+ $('clWho').textContent=`${name} (${pad(p)} ${CN(p)}) ASLAN attı! Yayını kapattıran kral 👑`;$('clMsg').textContent='Teşekkürler! Yayın kapanıyor…';
+ $('closing').classList.remove('hide');let c=10;$('clCd').textContent=c;clearInterval(clIv);
+ clIv=setInterval(()=>{c--;if(c>0){$('clCd').textContent=c;SND.tick()}else{clearInterval(clIv);$('clCd').textContent='❤️';$('clMsg').textContent='Yayın bitti. Bir sonraki yayında görüşürüz!'}},1000)}
+
+/* ---------- canlı bağlantı ---------- */
+let ws=null,wantConn=false,rawLog=[],pingIv=null;const streak={};
+function setStatus(t,c){$('status').textContent=t;$('dot').className=c||''}
+function connect(){const u=(cfg.user||'').replace(/^@/,'').trim();if(!u){setStatus('⚠️ Önce kullanıcı adını yaz','err');return}
+ const E=encodeURIComponent;const base=(cfg.url&&/^https?:/.test(cfg.url)?cfg.url:location.origin).replace(/\/+$/,'').replace(/^http/,'ws');let url=cfg.prov==='relay'?`${base}/ws?u=${E(u)}${cfg.key?'&k='+E(cfg.key):''}`:cfg.prov==='euler'?`wss://ws.eulerstream.com?uniqueId=${E(u)}&apiKey=${E(cfg.key)}`:cfg.prov==='tiktool'?`wss://api.tik.tools?uniqueId=${E(u)}&apiKey=${E(cfg.key)}`:(cfg.url||'').replace('{user}',E(u)).replace('{key}',E(cfg.key));
+ if(!/^wss?:\/\//.test(url)){setStatus('⚠️ Geçerli bir wss:// adresi gir','err');return}
+ wantConn=true;try{ws&&ws.close()}catch(e){}setStatus('⏳ Bağlanıyor…');
+ try{ws=new WebSocket(url)}catch(e){setStatus('❌ Bağlanamadı: '+e.message,'err');return}
+ ws.onopen=()=>{setStatus(cfg.prov==='relay'?`⏳ Sunucuya bağlandı, TikTok yayınına bağlanıyor…`:`✅ Bağlandı: @${u}`,cfg.prov==='relay'?'':'on');clearInterval(pingIv);pingIv=setInterval(()=>{try{ws.readyState===1&&ws.send('ping')}catch(e){}},50000)};
+ ws.onmessage=e=>{if(typeof e.data==='string')handleRaw(e.data);else if(e.data&&e.data.text)e.data.text().then(handleRaw)};
+ ws.onerror=()=>setStatus('❌ Bağlantı hatası (anahtar, kullanıcı adı ya da yayın açık mı?)','err');
+ ws.onclose=ev=>{setStatus(`🔌 Bağlantı koptu (${ev.code}${ev.reason?': '+ev.reason:''})${wantConn?' · biraz sonra tekrar denenecek…':''}`,'err');if(wantConn)setTimeout(()=>{if(wantConn)connect()},cfg.prov==='relay'?12000:5000)}}
+function disconnect(){wantConn=false;try{ws&&ws.close()}catch(e){}setStatus('Bağlı değil','')}
+function handleRaw(t){rawLog.unshift(String(t).slice(0,300));rawLog=rawLog.slice(0,6);$('raw').textContent=rawLog.join('\n\n');
+ let o;try{o=JSON.parse(t)}catch(e){return}
+ const list=Array.isArray(o)?o:Array.isArray(o.messages)?o.messages:Array.isArray(o.events)?o.events:[o];list.forEach(norm)}
+function norm(m){if(!m||typeof m!=='object')return;const d=(m.data&&typeof m.data==='object')?m.data:m.payload||m;
+ const type=String(m.type||m.event||m.eventType||m.name||d.type||'').toLowerCase();
+ if(type==='status'){if(m.error)setStatus('❌ '+m.error+(/offline|not.?live|live has ended|isn.t online/i.test(m.error)?' (Önce TikTok yayınını başlat!)':''),'err');else setStatus('✅ '+(m.msg||'Bağlandı'),'on');return}if(type==='pong')return;
+ const u=d.user||m.user||{};const name=String(u.nickname||u.uniqueId||d.nickname||d.uniqueId||'izleyici').slice(0,24);const uid=String(u.uniqueId||u.userId||u.id||d.uniqueId||d.userId||name);
+ seen(uid,name,findAvatar(u));
+ if(type.includes('gift')){const g=d.gift||{},gd=d.giftDetails||{};const gname=d.giftName||g.name||g.giftName||gd.giftName||'Hediye';
+  const dia=+(d.diamondCount??g.diamondCount??g.diamond_count??gd.diamondCount??1)||1;const rcRaw=d.repeatCount??g.repeatCount??d.comboCount;const rc=rcRaw==null?1:+rcRaw||1;
+  const end=d.repeatEnd??g.repeatEnd;const key=uid+'|'+gname;const prev=streak[key]||0;const delta=rc>prev?rc-prev:rc;streak[key]=rc;if(end===true||end===1)delete streak[key];
+  const img=findImg(d);rememberGift(gname,dia,img);if(delta>0)onGift(uid,name,gname,dia*delta,img)}
+ else if(type.includes('chat')||type.includes('comment'))onChat(uid,name,d.comment??m.comment??d.content??'');
+ else if(type.includes('like'))onLike(uid,name,d.likeCount??m.likeCount??d.count??1);
+ else if(type.includes('follow')||(type.includes('social')&&/follow/i.test(JSON.stringify(d).slice(0,400))))onFollow(uid,name)}
+
+/* ---------- test & demo ---------- */
+const FAKE=['Mehmet34','zeynep_06','KaraKartal','ege_35','bursali16','Adanali01','trabzonlu61','izmirli_kız','elif.19','konyali42','Vanlı65','hasan_58','emirhan57','2kaizenn'];
+const POP=[34,6,35,16,1,61,42,21,7,65,27,55,19,26,57,58];
+function test(t){ac();const n=pick(FAKE);const uid='t_'+n;seen(uid,n,'');
+ if(t==='lion'){if(!userCity[uid])onChat(uid,n,String(pick(POP)));onGift(uid,n,'Aslan',29999);$('panel').classList.add('hide');return}
+ if(t==='c2'){const own=G.claim?G.claim.p:0;const p=pick(POP.filter(x=>x!==own));const u2='r_'+p;seen(u2,n,'');onChat(u2,n,String(p));onGift(u2,n,'El Kalpleri',100);return}
+ if(t==='c')onChat(uid,n,String(pick(POP)));else if(t==='l')onLike(uid,n,100);else if(t==='f')onFollow(uid,n);else{if(!userCity[uid])onChat(uid,n,String(pick(POP)));onGift(uid,n,{1:'Gül',10:'Donut',100:'El Kalpleri',1000:'Galaksi'}[t],t==='10'?30:+t)}}
+let demo=null;
+function toggleDemo(){if(demo){clearInterval(demo);demo=null}else demo=setInterval(()=>{const r=Math.random();const n=pick(FAKE);const uid='d_'+n;seen(uid,n,'');
+ if(r<.4)onChat(uid,n,String(pick(POP)));else if(r<.72)onLike(uid,n,Math.ceil(Math.random()*40));else if(r<.78)onFollow(uid,n);else if(r<.985){const g=pick([['Gül',1],['Gül',1],['Gül',1],['Parmak Kalp',5],['Donut',30]]);onGift(uid,n,g[0],g[1])}else{const g=pick([['El Kalpleri',100],['El Kalpleri',100],['Galaksi',1000]]);onGift(uid,n,g[0],g[1])}},450);
+ $('bDemo').textContent=`🤖 Demo kalabalık: ${demo?'Açık':'Kapalı'}`}
+
+/* ---------- arayüz bağlama ---------- */
+$('gear').onclick=()=>{ac();$('panel').classList.remove('hide')};
+$('bClose').onclick=()=>{ac();$('panel').classList.add('hide')};
+$('bConn').onclick=()=>{ac();connect();$('panel').classList.add('hide')};$('bDisc').onclick=disconnect;
+$('bReset').onclick=()=>{newRound();$('panel').classList.add('hide')};
+$('bDemo').onclick=toggleDemo;
+$('bSound').onclick=()=>{cfg.sound=!cfg.sound;saveCfg();$('bSound').textContent=`🔊 Ses: ${cfg.sound?'Açık':'Kapalı'}`;ac()};$('bSound').textContent=`🔊 Ses: ${cfg.sound?'Açık':'Kapalı'}`;
+const lionTxt=()=>$('bLion').textContent=`🦁 Aslan = yayını kapat: ${cfg.lionClose?'Açık':'Kapalı'}`;lionTxt();
+$('bLion').onclick=()=>{cfg.lionClose=!cfg.lionClose;saveCfg();lionTxt();renderLegend()};
+$('clBack').onclick=()=>{clearInterval(clIv);$('closing').classList.add('hide');round++;newRound()};
+$('bFull').onclick=()=>{const d=document.documentElement;try{const r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}catch(e){}};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>test(b.dataset.t));
+function startLive(){ac();const u=$('sUser').value.replace(/^@/,'').trim();if(!u){$('sMsg').textContent='⚠️ Kullanıcı adını yaz';return}
+ cfg.user=u;$('cUser').value=u;saveCfg();
+ if(cfg.prov!=='custom'&&cfg.prov!=='relay'&&!cfg.key){$('sMsg').textContent='🔑 İlk seferde servis anahtarını girmen lazım (sadece bir kere). Açılan kurulumda "API anahtarı"nı doldur, sonra Bağlan.';$('start').classList.add('hide');$('panel').classList.remove('hide');return}
+ $('start').classList.add('hide');connect();try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}}
+$('sGo').onclick=startLive;$('sUser').onkeydown=e=>{if(e.key==='Enter')startLive()};
+$('sDemo').onclick=()=>{ac();$('start').classList.add('hide');if(!demo)toggleDemo()};
+const hu=decodeURIComponent(location.hash.slice(1)||'');$('sUser').value=hu||cfg.user||'';
+if(cfg.user&&(cfg.key||cfg.prov==='relay'))$('sMsg').textContent=`Son kullanılan: @${cfg.user}. Tek dokunuşla bağlan.`;
+renderLegend();newRound();requestAnimationFrame(loop);
+if(/^https?:/.test(location.protocol)){fetch('/relay-info').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.relay){cfg.prov='relay';cfg.url='';$('cProv').value='relay';$('cUrl').value='';saveCfg();if(cfg.user)$('sMsg').textContent=`Son kullanılan: @${cfg.user}. Tek dokunuşla bağlan.`}}).catch(()=>{})}
+}
+</script>
+</body>
+</html>
